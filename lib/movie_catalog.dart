@@ -1,4 +1,10 @@
-/// Список фільмів для лабораторної роботи №1.
+import 'movie.dart';
+import 'statistics.dart';
+
+export 'movie.dart';
+export 'genre.dart';
+
+/// Список фільмів каталогу.
 const List<String> movieData = [
   'Inception;Christopher Nolan;2010;148;Sci-Fi;8.8',
   'Titanic;James Cameron;1997;195;Drama;7.9',
@@ -19,46 +25,13 @@ const List<String> movieData = [
   'Cars;John Lasseter;2006;abc;Animation;7.2',
 ];
 
-/// Дані фільму у вигляді запису Dart.
-typedef Movie = ({
-  String title,
-  String director,
-  int year,
-  int duration,
-  String genre,
-  double rating,
-});
-
-/// Перетворює рядок на запис про фільм.
+/// Перетворює рядок на об'єкт фільму.
 Movie? parseMovie(String line) {
-  final parts = line.split(';');
-
-  if (parts.length != 6) return null;
-
-  final title = parts[0].trim();
-  final director = parts[1].trim();
-  final year = int.tryParse(parts[2].trim());
-  final duration = int.tryParse(parts[3].trim());
-  final genre = parts[4].trim();
-  final rating = double.tryParse(parts[5].trim());
-
-  if (title.isEmpty ||
-      director.isEmpty ||
-      year == null ||
-      duration == null ||
-      genre.isEmpty ||
-      rating == null) {
+  try {
+    return Movie.fromCsv(line);
+  } on FormatException {
     return null;
   }
-
-  return (
-    title: title,
-    director: director,
-    year: year,
-    duration: duration,
-    genre: genre,
-    rating: rating,
-  );
 }
 
 /// Перевіряє коректність даних фільму.
@@ -82,20 +55,12 @@ List<String> validateMovie(Movie movie) {
 
 /// Обчислює середній рейтинг.
 double averageRating(List<Movie> movies) {
-  if (movies.isEmpty) return 0;
-
-  final total = movies
-      .map((movie) => movie.rating)
-      .fold<double>(0, (sum, rating) => sum + rating);
-
-  return total / movies.length;
+  return calculateStatistics(movies).averageRating;
 }
 
 /// Обчислює загальну тривалість.
 int totalDuration(List<Movie> movies) {
-  return movies
-      .map((movie) => movie.duration)
-      .fold<int>(0, (sum, duration) => sum + duration);
+  return calculateStatistics(movies).totalDuration;
 }
 
 /// Фільтрує фільми за мінімальним рейтингом.
@@ -108,7 +73,7 @@ Map<String, List<Movie>> groupByGenre(List<Movie> movies) {
   final groups = <String, List<Movie>>{};
 
   for (final movie in movies) {
-    groups.putIfAbsent(movie.genre, () => <Movie>[]).add(movie);
+    groups.putIfAbsent(movie.genre.csvName, () => <Movie>[]).add(movie);
   }
 
   return groups;
@@ -134,21 +99,7 @@ List<Movie> sortMovies(List<Movie> movies, {bool ascending = false}) {
 
 /// Обчислює кількість повних років від виходу фільму.
 int movieAge(Movie movie) {
-  final releaseDate = DateTime(movie.year, 1, 1);
-  final today = DateTime.now();
-
-  final Duration difference = today.difference(releaseDate);
-
-  if (difference.isNegative) return 0;
-
-  var years = today.year - releaseDate.year;
-
-  if (today.month < releaseDate.month ||
-      (today.month == releaseDate.month && today.day < releaseDate.day)) {
-    years--;
-  }
-
-  return years;
+  return movie.age < 0 ? 0 : movie.age;
 }
 
 /// Замінює роки в тексті на XXXX.
@@ -180,12 +131,13 @@ String buildMovieReport(
 }) {
   final buffer = StringBuffer();
 
+  final (:count, :averageRating, :totalDuration, highlyRatedCount: _) =
+      calculateStatistics(movies);
+
   buffer.writeln(title);
-  buffer.writeln('Кількість фільмів: ${movies.length}');
-  buffer.writeln(
-    'Середній рейтинг: ${averageRating(movies).toStringAsFixed(2)}',
-  );
-  buffer.writeln('Загальна тривалість: ${totalDuration(movies)} хвилин');
+  buffer.writeln('Кількість фільмів: $count');
+  buffer.writeln('Середній рейтинг: ${averageRating.toStringAsFixed(2)}');
+  buffer.writeln('Загальна тривалість: $totalDuration хвилин');
 
   if (showDetails) {
     for (final movie in movies) {
