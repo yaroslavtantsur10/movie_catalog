@@ -1,14 +1,10 @@
 name: movie_catalog
-description: A sample command-line application.
+description: A command-line application for managing and analyzing a movie catalog.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/yaroslavtantsur10/movie_catalog
 
 environment:
   sdk: ^3.13.4
-
-# Add regular dependencies here.
-dependencies:
-  path: ^1.9.0
 
 dev_dependencies:
   lints: ^6.0.0
