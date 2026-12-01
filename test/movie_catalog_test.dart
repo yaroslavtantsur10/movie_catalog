@@ -1,4 +1,3 @@
-
 import 'package:movie_catalog/movie_catalog.dart';
 import 'package:test/test.dart';
 
@@ -31,8 +30,11 @@ void main() {
   test('Перевірка некоректного рейтингу', () {
     final movie = parseMovie('Test;Director;2020;120;Drama;15.0');
 
-    expect(movie, isNotNull);
-    expect(validateMovie(movie!), isNotEmpty);
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isNotEmpty);
   });
 
   test('Фільтрація за рейтингом', () {
@@ -46,6 +48,9 @@ void main() {
 
     expect(groups.length, 4);
     expect(groups['Sci-Fi']?.length, 3);
+    expect(groups['Drama']?.length, 3);
+    expect(groups['Action']?.length, 3);
+    expect(groups['Animation']?.length, 3);
   });
 
   test('Сортування за рейтингом', () {
@@ -69,5 +74,81 @@ void main() {
     expect(report, contains('Тестовий звіт'));
     expect(report, contains('Кількість фільмів: 12'));
   });
-}
 
+  // Додаткові тести граничних випадків.
+
+  test('Мінімальний допустимий рейтинг', () {
+    final movie = parseMovie('Test;Director;2020;120;Drama;0');
+
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isEmpty);
+  });
+
+  test('Максимальний допустимий рейтинг', () {
+    final movie = parseMovie('Test;Director;2020;120;Drama;10');
+
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isEmpty);
+  });
+
+  test('Від’ємний рейтинг є некоректним', () {
+    final movie = parseMovie('Test;Director;2020;120;Drama;-1');
+
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isNotEmpty);
+  });
+
+  test('Рейтинг NaN є некоректним', () {
+    final movie = parseMovie('Test;Director;2020;120;Drama;NaN');
+
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isNotEmpty);
+  });
+
+  test('Нескінченний рейтинг є некоректним', () {
+    final movie = parseMovie('Test;Director;2020;120;Drama;Infinity');
+
+    if (movie == null) {
+      fail('Не вдалося зчитати дані фільму');
+    }
+
+    expect(validateMovie(movie), isNotEmpty);
+  });
+
+  test('Групування порожнього списку', () {
+    expect(groupByGenre(<Movie>[]), isEmpty);
+  });
+
+  test('Середній рейтинг порожнього списку', () {
+    expect(averageRating(<Movie>[]), 0);
+  });
+
+  test('Загальна тривалість порожнього списку', () {
+    expect(totalDuration(<Movie>[]), 0);
+  });
+
+  test('Текст без років залишається незмінним', () {
+    const text = 'Каталог фільмів';
+
+    expect(maskYears(text), text);
+  });
+
+  test('Заміна років на межах діапазону', () {
+    expect(
+      maskYears('1899 1900 1999 2000 2099 2100'),
+      '1899 XXXX XXXX XXXX XXXX 2100',
+    );
+  });
+}
