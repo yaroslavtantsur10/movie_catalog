@@ -1,53 +1,42 @@
+import 'extensions.dart';
+import 'genre.dart';
+import 'repository.dart';
+
 /// Незмінна модель фільму в каталозі.
-class Movie {
+class const Movie({
   /// Назва фільму.
-  final String title;
+  required final String title,
 
   /// Режисер фільму.
-  final String director;
+  required final String director,
 
   /// Рік випуску.
-  final int year;
+  required final int year,
 
   /// Тривалість у хвилинах.
-  final int duration;
+  required final int duration,
 
   /// Жанр фільму.
-  final String genre;
+  required final Genre genre,
 
   /// Рейтинг фільму.
-  final double rating;
-
+  required final double rating,
+}) implements Identifiable {
   static final Map<String, Movie> _cache = {};
-
-  /// Створює незмінний об'єкт фільму.
-  const Movie({
-    required this.title,
-    required this.director,
-    required this.year,
-    required this.duration,
-    required this.genre,
-    required this.rating,
-  });
 
   /// Створює фільм із рядка даних.
   factory Movie.fromCsv(String line) {
-    final parts = line.split(';').map((part) => part.trim()).toList();
-
-    if (parts.length != 6) {
-      throw const FormatException('Некоректна кількість полів');
+    if (!line.hasValidMovieFormat()) {
+      throw const FormatException('Некоректний формат рядка');
     }
+
+    final parts = line.split(';').map((part) => part.trim()).toList();
 
     final year = int.tryParse(parts[2]);
     final duration = int.tryParse(parts[3]);
     final rating = double.tryParse(parts[5]);
 
-    if (parts[0].isEmpty ||
-        parts[1].isEmpty ||
-        parts[4].isEmpty ||
-        year == null ||
-        duration == null ||
-        rating == null) {
+    if (year == null || duration == null || rating == null) {
       throw const FormatException('Некоректні дані фільму');
     }
 
@@ -56,7 +45,7 @@ class Movie {
       director: parts[1],
       year: year,
       duration: duration,
-      genre: parts[4],
+      genre: Genre.fromCsv(parts[4]),
       rating: rating,
     );
   }
@@ -66,6 +55,10 @@ class Movie {
     return _cache.putIfAbsent(line, () => Movie.fromCsv(line));
   }
 
+  /// Повертає ідентифікатор фільму.
+  @override
+  String get id => '$title-$year-$director';
+
   /// Повертає вік фільму в роках.
   int get age => DateTime.now().year - year;
 
@@ -74,6 +67,21 @@ class Movie {
 
   /// Визначає, чи має фільм високий рейтинг.
   bool get isHighlyRated => rating >= 8.5;
+
+  @override
+  bool operator ==(Object other) {
+    return other is Movie &&
+        title == other.title &&
+        director == other.director &&
+        year == other.year &&
+        duration == other.duration &&
+        genre == other.genre &&
+        rating == other.rating;
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(title, director, year, duration, genre, rating);
 
   @override
   String toString() {
