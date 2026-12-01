@@ -74,7 +74,9 @@ List<String> validateMovie(Movie movie) {
     errors.add('Некоректна тривалість');
   }
 
-  if (movie.rating < 0 || movie.rating > 10) {
+  if (!movie.rating.isFinite ||
+      movie.rating < 0 ||
+      movie.rating > 10) {
     errors.add('Рейтинг має бути від 0 до 10');
   }
 
@@ -109,8 +111,7 @@ Map<String, List<Movie>> groupByGenre(List<Movie> movies) {
   final groups = <String, List<Movie>>{};
 
   for (final movie in movies) {
-    groups.putIfAbsent(movie.genre, () => <Movie>[]);
-    groups[movie.genre]!.add(movie);
+    groups.putIfAbsent(movie.genre, () => <Movie>[]).add(movie);
   }
 
   return groups;
@@ -164,14 +165,11 @@ String maskYears(String text) {
   return text.replaceAllMapped(pattern, (match) {
     final year = (match as RegExpMatch).namedGroup('year');
 
-    if (year == null) {
-      return match.group(0)!;
-    }
-
-    return 'XXXX';
+    return year == null ? match.group(0) ?? '' : 'XXXX';
   });
 }
-// Створює лічильник фільмів за допомогою замикання.
+
+/// Створює лічильник фільмів за допомогою замикання.
 int Function() createMovieCounter() {
   var count = 0;
 
