@@ -10,9 +10,11 @@ import 'package:movie_catalog/src/movie_storage.dart';
 Future<void> main() async {
   final storage = MovieStorage();
 
-  final movies = await storage.loadJson(storage.dataPath('movies.json'));
+  final filePath = storage.dataPath('movies.json');
 
-  final api = MovieServer(movies);
+  final movies = await storage.loadJson(filePath);
+
+  final api = MovieServer(movies, filePath: filePath);
 
   final handler = const Pipeline()
       .addMiddleware(logRequests())
@@ -28,6 +30,8 @@ Future<void> main() async {
   print('Сервер успішно запущено.');
   print('Адреса: http://localhost:${server.port}');
   print('Завантажено фільмів: ${movies.length}');
+  print('Файл каталогу: $filePath');
+  print('Автоматичне збереження: увімкнено.');
   print('');
   print('GET    /movies');
   print('GET    /movies/<id>');

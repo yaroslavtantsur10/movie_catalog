@@ -1,17 +1,23 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import '../movie_catalog.dart';
 import 'movie_json.dart';
+import 'movie_storage.dart';
 
 /// REST API для керування каталогом фільмів.
 class MovieServer {
   final Map<String, Movie> _movies = {};
+  final MovieStorage _storage = MovieStorage();
+  final String? filePath;
+
+  Future<void> _pending = Future<void>.value();
 
   /// Створює сервер із початковим каталогом.
-  MovieServer(List<Movie> movies) {
+  MovieServer(List<Movie> movies, {this.filePath}) {
     for (final movie in movies) {
       _movies[movie.id] = movie;
     }
@@ -28,6 +34,29 @@ class MovieServer {
       ..delete('/movies/<id>', _deleteMovie);
 
     return router.call;
+  }
+
+  Future<Response> _write(Future<Response> Function() action) {
+    final result = _pending.then((_) => action());
+
+    _pending = result.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
+    );
+
+    return result;
+  }
+
+  Future<void> _save(Map<String, Movie> movies) async {
+    final path = filePath;
+
+    if (path != null) {
+      await _storage.saveJson(path, movies.values.toList());
+    }
+
+    _movies
+      ..clear()
+      ..addAll(movies);
   }
 
   Response _json(Object data, {int status = 200}) {
@@ -72,60 +101,84 @@ class MovieServer {
     return MovieJson.fromJson(data);
   }
 
-  Future<Response> _addMovie(Request request) async {
-    try {
-      final movie = await _readMovie(request);
+  Future<Response> _addMovie(Request request) {
+    return _write(() async {
+      try {
+        final movie = await _readMovie(request);
 
-      if (_movies.containsKey(movie.id)) {
-        return _json({'error': 'Фільм уже існує'}, status: 409);
+        if (_movies.containsKey(movie.id)) {
+          return _json({'error': 'Фільм уже існує'}, status: 409);
+        }
+
+        final next = Map<String, Movie>.of(_movies);
+        next[movie.id] = movie;
+
+        await _save(next);
+
+        return _json({
+          'id': movie.id,
+          'movie': MovieJson.toJson(movie),
+        }, status: 201);
+      } on FormatException catch (error) {
+        return _json({'error': error.message}, status: 400);
+      } on ArgumentError catch (error) {
+        return _json({'error': error.toString()}, status: 400);
+      } on FileSystemException {
+        return _json({'error': 'Помилка збереження каталогу'}, status: 500);
       }
-
-      _movies[movie.id] = movie;
-
-      return _json({
-        'id': movie.id,
-        'movie': MovieJson.toJson(movie),
-      }, status: 201);
-    } on FormatException catch (error) {
-      return _json({'error': error.message}, status: 400);
-    } on ArgumentError catch (error) {
-      return _json({'error': error.toString()}, status: 400);
-    }
+    });
   }
 
-  Future<Response> _updateMovie(Request request, String id) async {
-    final decodedId = request.url.pathSegments.last;
+  Future<Response> _updateMovie(Request request, String id) {
+    return _write(() async {
+      final decodedId = request.url.pathSegments.last;
 
-    if (!_movies.containsKey(decodedId)) {
-      return _json({'error': 'Фільм не знайдено'}, status: 404);
-    }
-
-    try {
-      final movie = await _readMovie(request);
-
-      if (movie.id != decodedId && _movies.containsKey(movie.id)) {
-        return _json({'error': 'Фільм уже існує'}, status: 409);
+      if (!_movies.containsKey(decodedId)) {
+        return _json({'error': 'Фільм не знайдено'}, status: 404);
       }
 
-      _movies.remove(decodedId);
-      _movies[movie.id] = movie;
+      try {
+        final movie = await _readMovie(request);
 
-      return _json({'id': movie.id, 'movie': MovieJson.toJson(movie)});
-    } on FormatException catch (error) {
-      return _json({'error': error.message}, status: 400);
-    } on ArgumentError catch (error) {
-      return _json({'error': error.toString()}, status: 400);
-    }
+        if (movie.id != decodedId && _movies.containsKey(movie.id)) {
+          return _json({'error': 'Фільм уже існує'}, status: 409);
+        }
+
+        final next = Map<String, Movie>.of(_movies);
+
+        next.remove(decodedId);
+        next[movie.id] = movie;
+
+        await _save(next);
+
+        return _json({'id': movie.id, 'movie': MovieJson.toJson(movie)});
+      } on FormatException catch (error) {
+        return _json({'error': error.message}, status: 400);
+      } on ArgumentError catch (error) {
+        return _json({'error': error.toString()}, status: 400);
+      } on FileSystemException {
+        return _json({'error': 'Помилка збереження каталогу'}, status: 500);
+      }
+    });
   }
 
-  Response _deleteMovie(Request request, String id) {
-    final decodedId = request.url.pathSegments.last;
-    final removed = _movies.remove(decodedId);
+  Future<Response> _deleteMovie(Request request, String id) {
+    return _write(() async {
+      final decodedId = request.url.pathSegments.last;
 
-    if (removed == null) {
-      return _json({'error': 'Фільм не знайдено'}, status: 404);
-    }
+      final next = Map<String, Movie>.of(_movies);
+      final removed = next.remove(decodedId);
 
-    return Response(204);
+      if (removed == null) {
+        return _json({'error': 'Фільм не знайдено'}, status: 404);
+      }
+
+      try {
+        await _save(next);
+        return Response(204);
+      } on FileSystemException {
+        return _json({'error': 'Помилка збереження каталогу'}, status: 500);
+      }
+    });
   }
 }
