@@ -1,0 +1,588 @@
+[
+  {
+    "id": 335,
+    "url": "https://www.tvmaze.com/shows/335/sherlock",
+    "name": "Sherlock",
+    "type": "Scripted",
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery"
+    ],
+    "status": "Ended",
+    "runtime": 90,
+    "averageRuntime": 90,
+    "premiered": "2010-07-25",
+    "ended": "2017-01-15",
+    "officialSite": "http://www.bbc.co.uk/programmes/b018ttws",
+    "schedule": {
+      "time": "21:00",
+      "days": [
+        "Sunday"
+      ]
+    },
+    "rating": {
+      "average": 8.9
+    },
+    "weight": 99,
+    "network": {
+      "id": 12,
+      "name": "BBC One",
+      "country": {
+        "name": "United Kingdom",
+        "code": "GB",
+        "timezone": "Europe/London"
+      },
+      "officialSite": "https://www.bbc.co.uk/bbcone"
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": 23433,
+      "thetvdb": 176941,
+      "imdb": "tt1475582"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/171/428042.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/171/428042.jpg"
+    },
+    "summary": "<p>Sherlock Holmes and Dr. John Watson's adventures in 21st Century London. A thrilling, funny, fast-paced contemporary reimagining of the Arthur Conan Doyle classic.</p>",
+    "updated": 1753373860,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/335"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/1004191",
+        "name": "The Final Problem"
+      }
+    }
+  },
+  {
+    "id": 77427,
+    "url": "https://www.tvmaze.com/shows/77427/young-sherlock",
+    "name": "Young Sherlock",
+    "type": "Scripted",
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime",
+      "Mystery"
+    ],
+    "status": "Running",
+    "runtime": null,
+    "averageRuntime": 49,
+    "premiered": "2026-03-04",
+    "ended": null,
+    "officialSite": "https://www.amazon.com/dp/B0G2BTDG5G/",
+    "schedule": {
+      "time": "",
+      "days": []
+    },
+    "rating": {
+      "average": 7.3
+    },
+    "weight": 99,
+    "network": null,
+    "webChannel": {
+      "id": 3,
+      "name": "Prime Video",
+      "country": null,
+      "officialSite": "https://www.primevideo.com"
+    },
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 450633,
+      "imdb": "tt8599532"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/616/1540834.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/616/1540834.jpg"
+    },
+    "summary": "<p><b>Young Sherlock</b> is touted as an irreverent, action-packed origin story of Sir Arthur Conan Doyle's beloved detective in an explosive re-imagining of this iconic character. At age 19, Sherlock Holmes is disgraced, raw, unfiltered, and unformed, when he finds himself caught up in a murder mystery at Oxford University which threatens his freedom. Diving into his first-ever case with a wild lack of discipline, Sherlock manages to unravel a globe-trotting conspiracy that will change his life forever.</p>",
+    "updated": 1776225900,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/77427"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/3479681",
+        "name": "The Case of Beatrice Holmes"
+      }
+    }
+  },
+  {
+    "id": 89520,
+    "url": "https://www.tvmaze.com/shows/89520/blind-sherlock",
+    "name": "Blind Sherlock",
+    "type": "Scripted",
+    "language": "Dutch",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "status": "To Be Determined",
+    "runtime": null,
+    "averageRuntime": 43,
+    "premiered": "2026-01-23",
+    "ended": null,
+    "officialSite": "https://www.netflix.com/title/81617193",
+    "schedule": {
+      "time": "",
+      "days": []
+    },
+    "rating": {
+      "average": 2
+    },
+    "weight": 95,
+    "network": null,
+    "webChannel": {
+      "id": 1,
+      "name": "Netflix",
+      "country": null,
+      "officialSite": "https://www.netflix.com/"
+    },
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 472502,
+      "imdb": "tt39387604"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/610/1525980.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/610/1525980.jpg"
+    },
+    "summary": "<p>Blessed with exceptional hearing, blind Roman Mertens lands his dream job in the local police wiretapping unit -- a job more dangerous than he expected.</p>",
+    "updated": 1769797622,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/89520"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/3511514",
+        "name": "Aflevering 6"
+      }
+    }
+  },
+  {
+    "id": 24615,
+    "url": "https://www.tvmaze.com/shows/24615/young-sherlock",
+    "name": "Young Sherlock",
+    "type": "Scripted",
+    "language": "Chinese",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "History"
+    ],
+    "status": "Ended",
+    "runtime": 40,
+    "averageRuntime": 40,
+    "premiered": "2014-06-03",
+    "ended": "2014-10-15",
+    "officialSite": null,
+    "schedule": {
+      "time": "19:20",
+      "days": [
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 71,
+    "network": {
+      "id": 1012,
+      "name": "Zhejiang TV",
+      "country": {
+        "name": "China",
+        "code": "CN",
+        "timezone": "Asia/Shanghai"
+      },
+      "officialSite": null
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 300593,
+      "imdb": "tt5868554"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/94/235118.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/94/235118.jpg"
+    },
+    "summary": "<p><b>Young Sherlock</b> tells of a series of thrilling and cryptic cases faced by 26-year-old protagonist Di Ren Jie. With him on his travels are his close friend Wang Yuan Fang, medical expert and love interest Li Wan Qing, and childhood friend Tong Meng Yao. Together, the four unravel various bizarre mysteries that take place during the Tang Dynasty.</p>",
+    "updated": 1484962733,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/24615"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/1045546",
+        "name": "Episode 40"
+      }
+    }
+  },
+  {
+    "id": 15057,
+    "url": "https://www.tvmaze.com/shows/15057/sherlock-holmes",
+    "name": "Sherlock Holmes",
+    "type": "Scripted",
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery"
+    ],
+    "status": "Ended",
+    "runtime": 50,
+    "averageRuntime": 50,
+    "premiered": "1964-05-18",
+    "ended": "1968-12-23",
+    "officialSite": null,
+    "schedule": {
+      "time": "",
+      "days": [
+        "Monday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 68,
+    "network": {
+      "id": 12,
+      "name": "BBC One",
+      "country": {
+        "name": "United Kingdom",
+        "code": "GB",
+        "timezone": "Europe/London"
+      },
+      "officialSite": "https://www.bbc.co.uk/bbcone"
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 71976,
+      "imdb": null
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340634.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340634.jpg"
+    },
+    "summary": "<p><b>Sherlock Holmes</b> (alternatively <i>Sir Arthur Conan Doyle's Sherlock Holmes</i>) is a series of Sherlock Holmes adaptations produced by the BBC between 1965 and 1968.</p>",
+    "updated": 1769199286,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/15057"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/684386",
+        "name": "The Blue Carbuncle"
+      }
+    }
+  },
+  {
+    "id": 36430,
+    "url": "https://www.tvmaze.com/shows/36430/miss-sherlock",
+    "name": "Miss Sherlock",
+    "type": "Scripted",
+    "language": "Japanese",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery"
+    ],
+    "status": "Ended",
+    "runtime": 60,
+    "averageRuntime": 60,
+    "premiered": "2018-04-27",
+    "ended": "2018-06-15",
+    "officialSite": "http://hboasia.com/HBO/en-ph/shows/miss-sherlock/",
+    "schedule": {
+      "time": "09:00",
+      "days": [
+        "Friday"
+      ]
+    },
+    "rating": {
+      "average": 7.3
+    },
+    "weight": 67,
+    "network": {
+      "id": 362,
+      "name": "HBO",
+      "country": {
+        "name": "Singapore",
+        "code": "SG",
+        "timezone": "Asia/Singapore"
+      },
+      "officialSite": null
+    },
+    "webChannel": {
+      "id": 235,
+      "name": "Hulu Japan",
+      "country": {
+        "name": "Japan",
+        "code": "JP",
+        "timezone": "Asia/Tokyo"
+      },
+      "officialSite": null
+    },
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 340087,
+      "imdb": "tt7755494"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/153/384695.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/153/384695.jpg"
+    },
+    "summary": "<p><b>Miss Sherlock</b> pays homage to the classic by Sir Arthur Conan Doyle, Sherlock Holmes, with bold interpretations of the iconic characters, Sherlock Holmes and Dr. John Watson. Miss Sherlock is set in modern day Tokyo and both lead characters are Japanese women – Dr. Wato Tachibana, a surgeon recently returned from a volunteer doctors' mission in Syria and Sara Shelly Futaba, an investigation consultant to the police department who solves bizarre and difficult cases. Throughout the series, the pair solves mystery after mystery with Miss Sherlock's extraordinary observation and reasoning skills.</p>",
+    "updated": 1545941968,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/36430"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/1454062",
+        "name": "The Dock"
+      }
+    }
+  },
+  {
+    "id": 22618,
+    "url": "https://www.tvmaze.com/shows/22618/sherlock-holmes",
+    "name": "Sherlock Holmes",
+    "type": "Scripted",
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery"
+    ],
+    "status": "Ended",
+    "runtime": 30,
+    "averageRuntime": 30,
+    "premiered": "1954-10-18",
+    "ended": "1955-10-17",
+    "officialSite": null,
+    "schedule": {
+      "time": "",
+      "days": [
+        "Monday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 63,
+    "network": {
+      "id": 72,
+      "name": "Syndication",
+      "country": {
+        "name": "United States",
+        "code": "US",
+        "timezone": "America/New_York"
+      },
+      "officialSite": null
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 73529,
+      "imdb": "tt0046642"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/544/1362262.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/544/1362262.jpg"
+    },
+    "summary": "<p>Based on the characters created by Arthur Conan Doyle: Dr. John Watson returns from Afghanistan, and decides to share lodgings in Baker Street with Sherlock Holmes, an acquaintance of one of Watson's own friends. Not long afterward, Holmes brings Watson with him when he solves a murder case that has confused Inspector Lestrade. Watson soon becomes Holmes's friend, assistant, and chronicler, as the private detective takes on one baffling case after another.</p>",
+    "updated": 1762183816,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/22618"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/981368",
+        "name": "The Case of the Tyrant's Daughter"
+      }
+    }
+  },
+  {
+    "id": 45684,
+    "url": "https://www.tvmaze.com/shows/45684/sherlock-uncovered",
+    "name": "Sherlock Uncovered",
+    "type": "Documentary",
+    "language": "English",
+    "genres": [],
+    "status": "Ended",
+    "runtime": 30,
+    "averageRuntime": 30,
+    "premiered": "2014-01-19",
+    "ended": "2014-02-02",
+    "officialSite": null,
+    "schedule": {
+      "time": "",
+      "days": [
+        "Sunday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 54,
+    "network": {
+      "id": 12,
+      "name": "BBC One",
+      "country": {
+        "name": "United Kingdom",
+        "code": "GB",
+        "timezone": "Europe/London"
+      },
+      "officialSite": "https://www.bbc.co.uk/bbcone"
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": null,
+      "imdb": null
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/234/586653.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/234/586653.jpg"
+    },
+    "summary": "<p><b>Sherlock Uncovered</b> goes behind-the-scenes of television's most famous detective series, looking at the evolution of Sherlock and revealing production secrets.</p>",
+    "updated": 1586907988,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/45684"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/1786423",
+        "name": "The Villains"
+      }
+    }
+  },
+  {
+    "id": 43629,
+    "url": "https://www.tvmaze.com/shows/43629/kabukichou-sherlock",
+    "name": "Kabukichou Sherlock",
+    "type": "Animation",
+    "language": "Japanese",
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Anime",
+      "Mystery"
+    ],
+    "status": "Ended",
+    "runtime": 25,
+    "averageRuntime": 25,
+    "premiered": "2019-10-11",
+    "ended": "2020-03-27",
+    "officialSite": "http://pipecat-kabukicho.jp",
+    "schedule": {
+      "time": "01:55",
+      "days": [
+        "Friday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 49,
+    "network": {
+      "id": 24,
+      "name": "MBS",
+      "country": {
+        "name": "Japan",
+        "code": "JP",
+        "timezone": "Asia/Tokyo"
+      },
+      "officialSite": null
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 355219,
+      "imdb": "tt9885888"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/209/524075.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/209/524075.jpg"
+    },
+    "summary": "<p>The East Side of Shinjuku Ward is the neon-lit Kabuki-chō district that stretches across the center of this chaotic city. Where light shines, there are also deep shadows. Yet even deep in this darkness where evildoers lurk, the light of a detective tenement shines. The tenement run by Mrs. Hudson has seven peculiar, shady individuals. The curtains has risen on this stage on the night when a bizarre murder by Jack the Ripper takes place.</p>",
+    "updated": 1652856060,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/43629"
+      },
+      "previousepisode": {
+        "href": "https://api.tvmaze.com/episodes/1812864",
+        "name": "See You in Kabukicho!"
+      }
+    }
+  },
+  {
+    "id": 72404,
+    "url": "https://www.tvmaze.com/shows/72404/sherlock-yack",
+    "name": "Sherlock Yack",
+    "type": "Animation",
+    "language": "English",
+    "genres": [],
+    "status": "Ended",
+    "runtime": 13,
+    "averageRuntime": null,
+    "premiered": null,
+    "ended": null,
+    "officialSite": null,
+    "schedule": {
+      "time": "",
+      "days": [
+        "Saturday"
+      ]
+    },
+    "rating": {
+      "average": null
+    },
+    "weight": 40,
+    "network": {
+      "id": 11,
+      "name": "Cartoon Network",
+      "country": {
+        "name": "United States",
+        "code": "US",
+        "timezone": "America/New_York"
+      },
+      "officialSite": null
+    },
+    "webChannel": null,
+    "dvdCountry": null,
+    "externals": {
+      "tvrage": null,
+      "thetvdb": 266997,
+      "imdb": "tt2111893"
+    },
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/484/1212230.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/484/1212230.jpg"
+    },
+    "summary": null,
+    "updated": 1704794877,
+    "_links": {
+      "self": {
+        "href": "https://api.tvmaze.com/shows/72404"
+      }
+    }
+  }
+]
