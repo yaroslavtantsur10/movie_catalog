@@ -11,7 +11,8 @@ Future<void> main() async {
 
   print('=== Лабораторна робота №3 ===');
 
-  print('\nЗбереження фільму...');
+  print('\n--- Асинхронне сховище ---');
+
   await repository.save(movie);
 
   final loaded = await repository.load(movie.id);
@@ -25,4 +26,68 @@ Future<void> main() async {
 
   final missing = await repository.load(movie.id);
   print('Пошук після видалення: $missing');
+
+  print('\n--- Послідовне та паралельне виконання ---');
+
+  final movie1 = Movie.fromCsv(
+    'Inception;Christopher Nolan;2010;148;Sci-Fi;8.8',
+  );
+
+  final movie2 = Movie.fromCsv(
+    'Interstellar;Christopher Nolan;2014;169;Sci-Fi;8.7',
+  );
+
+  final movie3 = Movie.fromCsv('The Matrix;Lana Wachowski;1999;136;Sci-Fi;8.7');
+
+  final stopwatch = Stopwatch()..start();
+
+  await repository.save(movie1);
+  await repository.save(movie2);
+  await repository.save(movie3);
+
+  stopwatch.stop();
+
+  final sequentialTime = stopwatch.elapsedMilliseconds;
+  print('Послідовне виконання: $sequentialTime мс');
+
+  stopwatch
+    ..reset()
+    ..start();
+
+  await Future.wait<void>([
+    repository.save(movie1),
+    repository.save(movie2),
+    repository.save(movie3),
+  ]);
+
+  stopwatch.stop();
+
+  final parallelTime = stopwatch.elapsedMilliseconds;
+  print('Паралельне виконання: $parallelTime мс');
+
+  if (parallelTime > 0) {
+    final speedup = sequentialTime / parallelTime;
+    print('Прискорення: ${speedup.toStringAsFixed(2)} раза');
+  }
+
+  final allMovies = await repository.loadAll();
+
+  print('\nФільми у сховищі:');
+
+  for (final item in allMovies) {
+    print(item);
+  }
+
+  print('\n--- Обробка асинхронних помилок ---');
+
+  try {
+    await Future<void>.delayed(
+      const Duration(milliseconds: 300),
+      () => throw StateError('Помилка завантаження даних'),
+    );
+  } on StateError catch (error) {
+    print('Перехоплено помилку: ${error.message}');
+  } finally {
+    print('Асинхронну операцію завершено.');
+  }
 }
