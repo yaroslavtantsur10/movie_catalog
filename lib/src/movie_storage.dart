@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import '../movie_catalog.dart';
-import 'movie_json.dart';
 
 /// Файлове сховище каталогу фільмів.
 class MovieStorage {
@@ -26,14 +25,14 @@ class MovieStorage {
     final file = File(filePath);
 
     final content = await file.readAsString(encoding: utf8);
-    final data = jsonDecode(content);
+    final Object? data = jsonDecode(content);
 
-    if (data is! List) {
+    if (data is! List<Object?>) {
       throw const FormatException('Очікується масив JSON');
     }
 
     return data.map((item) {
-      if (item is! Map<String, dynamic>) {
+      if (item is! Map<String, Object?>) {
         throw const FormatException('Некоректний об’єкт JSON');
       }
 

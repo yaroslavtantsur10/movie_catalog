@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
-import 'package:movie_catalog/src/movie_server.dart';
-import 'package:movie_catalog/src/movie_storage.dart';
+import 'package:movie_catalog/movie_catalog.dart';
 
 /// Запуск HTTP-сервісу каталогу фільмів.
 Future<void> main() async {

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:movie_catalog/src/movie_api.dart';
+import 'package:movie_catalog/movie_catalog.dart';
 
 /// Демонстрація роботи із зовнішнім REST API.
 Future<void> main() async {
@@ -28,11 +28,9 @@ Future<void> main() async {
     print('\n--- Результати пошуку ---');
 
     for (final show in results.take(5)) {
-      final name = show['name'];
-      final premiered = show['premiered'];
-      final rating = show['rating'];
-
-      final average = rating is Map ? rating['average'] : null;
+      final name = show.name;
+      final premiered = show.premiered ?? 'невідома';
+      final average = show.rating;
 
       print(
         '$name | Дата прем’єри: $premiered | '
@@ -45,7 +43,8 @@ Future<void> main() async {
     final file = File('data/api_results.json');
 
     await file.writeAsString(
-      const JsonEncoder.withIndent('  ').convert(results),
+      const JsonEncoder.withIndent('  ')
+          .convert(results.map((show) => show.toJson()).toList()),
       encoding: utf8,
     );
 

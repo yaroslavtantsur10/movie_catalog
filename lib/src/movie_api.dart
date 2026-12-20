@@ -2,15 +2,16 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'tvmaze_show.dart';
+
 /// Клієнт зовнішнього REST API TVmaze.
 class MovieApi {
   final http.Client _client;
 
-  /// Створює клієнт для виконання HTTP-запитів.
   MovieApi(this._client);
 
   /// Виконує пошук серіалів за назвою.
-  Future<List<Map<String, dynamic>>> search(String query) async {
+  Future<List<TvMazeShow>> search(String query) async {
     if (query.trim().isEmpty) {
       throw ArgumentError('Пошуковий запит не може бути порожнім.');
     }
@@ -25,22 +26,26 @@ class MovieApi {
       throw http.ClientException('HTTP-помилка: ${response.statusCode}', uri);
     }
 
-    final data = jsonDecode(utf8.decode(response.bodyBytes));
+    final Object? data = jsonDecode(utf8.decode(response.bodyBytes));
 
-    if (data is! List) {
+    if (data is! List<Object?>) {
       throw const FormatException('Очікується масив JSON.');
     }
 
-    final results = <Map<String, dynamic>>[];
+    final results = <TvMazeShow>[];
 
     for (final item in data) {
-      if (item is Map<String, dynamic>) {
-        final show = item['show'];
-
-        if (show is Map<String, dynamic>) {
-          results.add(show);
-        }
+      if (item is! Map<String, Object?>) {
+        throw const FormatException('Некоректний результат пошуку');
       }
+
+      final show = item['show'];
+
+      if (show is! Map<String, Object?>) {
+        throw const FormatException('Некоректний об’єкт show');
+      }
+
+      results.add(TvMazeShow.fromJson(show));
     }
 
     return results;

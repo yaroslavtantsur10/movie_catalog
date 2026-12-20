@@ -15,7 +15,7 @@ class MovieJson {
   }
 
   /// Створює об'єкт Movie з JSON-даних.
-  static Movie fromJson(Map<String, dynamic> json) {
+  static Movie fromJson(Map<String, Object?> json) {
     final title = json['title'];
     final director = json['director'];
     final year = json['year'];

@@ -5,8 +5,6 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import '../movie_catalog.dart';
-import 'movie_json.dart';
-import 'movie_storage.dart';
 
 /// REST API для керування каталогом фільмів.
 class MovieServer {
@@ -76,7 +74,24 @@ class MovieServer {
   }
 
   Response _getMovies(Request request) {
-    return _json(_movies.values.map(MovieJson.toJson).toList());
+    final rawRating = request.url.queryParameters['minRating'];
+    final minRating = double.tryParse(rawRating ?? '0');
+
+    if (minRating == null ||
+        !minRating.isFinite ||
+        minRating < 0 ||
+        minRating > 10) {
+      return _json({
+        'error': 'minRating повинен бути числом від 0 до 10',
+      }, status: 400);
+    }
+
+    final movies = _movies.values
+        .where((movie) => movie.rating >= minRating)
+        .map(MovieJson.toJson)
+        .toList();
+
+    return _json(movies);
   }
 
   Response _getMovie(Request request, String id) {
@@ -92,9 +107,9 @@ class MovieServer {
 
   Future<Movie> _readMovie(Request request) async {
     final body = await request.readAsString();
-    final data = jsonDecode(body);
+    final Object? data = jsonDecode(body);
 
-    if (data is! Map<String, dynamic>) {
+    if (data is! Map<String, Object?>) {
       throw const FormatException('Очікується об’єкт JSON');
     }
 

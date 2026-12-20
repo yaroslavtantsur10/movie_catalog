@@ -4,10 +4,6 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:movie_catalog/movie_catalog.dart';
-import 'package:movie_catalog/src/movie_api.dart';
-import 'package:movie_catalog/src/movie_json.dart';
-import 'package:movie_catalog/src/movie_server.dart';
-import 'package:movie_catalog/src/movie_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
@@ -157,7 +153,9 @@ void main() {
       final results = await api.search('Sherlock');
 
       expect(results, hasLength(1));
-      expect(results.first['name'], 'Sherlock');
+      expect(results.first.name, 'Sherlock');
+      expect(results.first.rating, 8.9);
+      expect(results.first.premiered, isNull);
     });
 
     test('Rejects empty search query', () async {

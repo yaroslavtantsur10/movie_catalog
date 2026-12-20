@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:movie_catalog/movie_catalog.dart';
-import 'package:movie_catalog/src/movie_storage.dart';
 
 /// Демонстрація роботи з файловою системою.
 Future<void> main() async {

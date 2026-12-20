@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:movie_catalog/movie.dart';
-import 'package:movie_catalog/src/movie_json.dart';
+import 'package:movie_catalog/movie_catalog.dart';
 
 /// Демонстрація перетворення фільмів у JSON.
 void main() {
@@ -21,7 +20,10 @@ void main() {
   print('\n--- Серіалізація JSON ---');
   print(encoded);
 
-  final decoded = jsonDecode(encoded) as Map<String, dynamic>;
+  final Object? decoded = jsonDecode(encoded);
+  if (decoded is! Map<String, Object?>) {
+    throw const FormatException('Очікується об’єкт JSON');
+  }
   final restored = MovieJson.fromJson(decoded);
 
   print('\n--- Десеріалізація JSON ---');

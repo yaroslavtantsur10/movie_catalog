@@ -3,6 +3,12 @@ import 'statistics.dart';
 
 export 'movie.dart';
 export 'genre.dart';
+export 'src/movie_cli.dart';
+export 'src/movie_json.dart';
+export 'src/movie_storage.dart';
+export 'src/movie_api.dart';
+export 'src/tvmaze_show.dart';
+export 'src/movie_server.dart';
 
 /// Список фільмів каталогу.
 const List<String> movieData = [
